@@ -131,112 +131,134 @@
     const BANNER_URL =
       "https://arisaralilly-work.github.io/NY2570-FlexShare/ny2570-banner.png";
 
-    
-async function init() {
-  try {
-    await liff.init({
-      liffId: LIFF_ID
-    });
 
-    if (!liff.isLoggedIn()) {
-      liff.login();
-      return;
+    // วันที่ปัจจุบันตามเวลาไทย
+    function getReportDate() {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Bangkok",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(new Date());
     }
 
-    const profile = await liff.getProfile();
 
-    document.getElementById("status").textContent =
-      "เชื่อมต่อสำเร็จ | User ID: " + profile.userId;
+    async function init() {
+      try {
+        await liff.init({
+          liffId: LIFF_ID
+        });
 
-    document.getElementById("shareBtn").disabled = false;
-    document.getElementById("shareBtn").textContent =
-      "แชร์ประกาศไปยังกลุ่ม LINE";
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
 
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
-  }
-}
+        const profile = await liff.getProfile();
+
+        // คงการแสดง User ID ไว้สำหรับทดสอบ
+        document.getElementById("status").textContent =
+          "เชื่อมต่อสำเร็จ | User ID: " + profile.userId;
+
+        document.getElementById("shareBtn").disabled = false;
+        document.getElementById("shareBtn").textContent =
+          "แชร์ประกาศไปยังกลุ่ม LINE";
+
+      } catch (error) {
+        document.getElementById("status").textContent =
+          "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
+      }
+    }
+
 
     document.getElementById("shareBtn").onclick =
       async () => {
 
         if (!liff.isApiAvailable("shareTargetPicker")) {
-
           alert("อุปกรณ์หรือสภาพแวดล้อมนี้ไม่รองรับการแชร์");
           return;
-
         }
 
-        
-const message = {
-  type: "flex",
-  altText: "แจ้งเตือน 7 วันอันตราย เทศกาลปีใหม่ 2570",
-  contents: {
-    type: "bubble",
-    body: {
-      type: "box",
-      layout: "vertical",
-      paddingAll: "0px",
-      contents: [
-        {
-          type: "image",
-          url: "https://arisaralilly-work.github.io/NY2570-FlexShare/ny2570-banner.png",
-          size: "full",
-          aspectRatio: "16:9",
-          aspectMode: "cover"
-        },
-        {
-          type: "box",
-          layout: "vertical",
-          paddingAll: "20px",
-          spacing: "md",
-          contents: [
-            {
-              type: "text",
-              text: "🚨 แจ้งเตือน 7 วันอันตราย",
-              weight: "bold",
-              size: "xl",
-              color: "#173F91",
-              wrap: true
+        // อ่านวันที่ ณ เวลาที่กดแชร์
+        const reportDate = getReportDate();
+
+        const message = {
+          type: "flex",
+          altText: "แจ้งเตือน 7 วันอันตราย เทศกาลปีใหม่ 2570",
+          contents: {
+            type: "bubble",
+            body: {
+              type: "box",
+              layout: "vertical",
+              paddingAll: "0px",
+              contents: [
+                {
+                  type: "image",
+                  url: BANNER_URL,
+                  size: "full",
+                  aspectRatio: "16:9",
+                  aspectMode: "cover"
+                },
+                {
+                  type: "box",
+                  layout: "vertical",
+                  paddingAll: "20px",
+                  spacing: "md",
+                  contents: [
+                    {
+                      type: "text",
+                      text: "🚨 แจ้งเตือน 7 วันอันตราย",
+                      weight: "bold",
+                      size: "xl",
+                      color: "#173F91",
+                      wrap: true
+                    },
+                    {
+                      type: "text",
+                      text: "เทศกาลปีใหม่ 2570",
+                      weight: "bold",
+                      size: "lg",
+                      color: "#333333"
+                    },
+                    {
+                      type: "text",
+                      text: "รบกวนลงข้อมูลผู้ป่วยนอนโรงพยาบาลในระบบด้วยค่ะ",
+                      wrap: true,
+                      size: "md",
+                      color: "#333333"
+                    },
+                    {
+                      type: "text",
+                      text: "วันที่รายงาน: " + reportDate,
+                      size: "sm",
+                      color: "#D32F2F",
+                      weight: "bold",
+                      margin: "lg",
+                      wrap: true
+                    }
+                  ]
+                }
+              ]
             },
-            {
-              type: "text",
-              text: "เทศกาลปีใหม่ 2570",
-              weight: "bold",
-              size: "lg",
-              color: "#333333"
-            },
-            {
-              type: "text",
-              text: "รบกวนลงข้อมูลผู้ป่วยนอนโรงพยาบาลในระบบด้วยค่ะ",
-              wrap: true,
-              size: "md",
-              color: "#333333"
+            footer: {
+              type: "box",
+              layout: "vertical",
+              paddingAll: "16px",
+              contents: [
+                {
+                  type: "button",
+                  style: "primary",
+                  color: "#254FA5",
+                  action: {
+                    type: "uri",
+                    label: "เข้าสู่ระบบรายงาน",
+                    uri: WEB_APP_URL
+                  }
+                }
+              ]
             }
-          ]
-        }
-      ]
-    },
-    footer: {
-      type: "box",
-      layout: "vertical",
-      paddingAll: "16px",
-      contents: [
-        {
-          type: "button",
-          style: "primary",
-          color: "#254FA5",
-          action: {
-            type: "uri",
-            label: "เข้าสู่ระบบรายงาน",
-            uri: WEB_APP_URL
           }
-        }
-      ]
-    }
-  }
-};
+        };
 
 
         try {
