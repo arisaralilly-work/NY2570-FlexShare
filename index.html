@@ -5,131 +5,329 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>แจ้งเตือน 7 วันอันตราย ปีใหม่ 2570</title>
+
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: sans-serif;
-      background: #f1f5fb;
+      background: #f0f4fc;
       margin: 0;
       padding: 24px 16px;
       color: #172554;
-      text-align: center;
     }
+
     .card {
-      max-width: 420px;
-      margin: 30px auto;
+      max-width: 460px;
+      margin: 20px auto;
       background: white;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 4px 18px #0002;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 5px 22px #0002;
+      overflow: hidden;
     }
-    h2 { color: #173f91; }
+
+    .banner {
+      width: 100%;
+      display: block;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    h2 {
+      color: #173f91;
+      font-size: 23px;
+      text-align: center;
+      margin: 22px 0 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 19px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .description {
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #374151;
+      margin: 18px 4px;
+    }
+
     button {
       width: 100%;
       border: 0;
       border-radius: 12px;
-      padding: 16px;
+      padding: 17px;
       margin-top: 14px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
       cursor: pointer;
     }
-    #shareBtn { background: #06a94d; color: white; }
-    #status { margin-top: 16px; font-size: 14px; }
+
+    #shareBtn {
+      background: #06a94d;
+      color: white;
+    }
+
+    #shareBtn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 14px;
+      text-align: center;
+      color: #64748b;
+    }
   </style>
 </head>
+
 <body>
+
   <div class="card">
+
+    <!-- ภาพกราฟิก 7 วันอันตราย -->
+    <img
+      class="banner"
+      src="https://arisaralilly-work.github.io/NY2570-FlexShare/ny2570-banner.png"
+      alt="แจ้งเตือน 7 วันอันตราย โรงพยาบาลประจวบคีรีขันธ์"
+    >
+
     <h2>🚨 แจ้งเตือน 7 วันอันตราย</h2>
-    <p>เทศกาลปีใหม่ 2570</p>
-    <p>แชร์ประกาศไปยังกลุ่ม LINE ที่ต้องการ</p>
-    <button id="shareBtn" disabled>กำลังเชื่อมต่อ LINE...</button>
-    <div id="status">กำลังเตรียมระบบ</div>
+
+    <div class="subtitle">
+      เทศกาลปีใหม่ 2570
+    </div>
+
+    <div class="description">
+      รบกวนลงข้อมูลผู้ป่วยนอนโรงพยาบาลในระบบด้วยค่ะ
+    </div>
+
+    <button id="shareBtn" disabled>
+      กำลังเชื่อมต่อ LINE...
+    </button>
+
+    <div id="status">
+      กำลังเตรียมระบบ
+    </div>
+
   </div>
 
   <script>
+
     const LIFF_ID = "2013389783-8Bo9auvF";
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwFcDg5q1WDijmpr_vuUeTFDIkBzf8J4b59LifxCD8T6NBz55CAcewhIuXtMB6U0NyT/exec?pli=1";
+
+    const WEB_APP_URL =
+      "https://script.google.com/macros/s/AKfycbwFcDg5q1WDijmpr_vuUeTFDIkBzf8J4b59LifxCD8T6NBz55CAcewhIuXtMB6U0NyT/exec?pli=1";
+
+    const BANNER_URL =
+      "https://arisaralilly-work.github.io/NY2570-FlexShare/ny2570-banner.png";
 
     async function init() {
+
       try {
-        await liff.init({ liffId: LIFF_ID });
+
+        await liff.init({
+          liffId: LIFF_ID
+        });
+
         document.getElementById("status").textContent =
           "เชื่อมต่อ LINE สำเร็จ";
+
         document.getElementById("shareBtn").disabled = false;
+
         document.getElementById("shareBtn").textContent =
           "แชร์ประกาศไปยังกลุ่ม LINE";
+
       } catch (error) {
+
         document.getElementById("status").textContent =
           "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
+
       }
     }
 
-    document.getElementById("shareBtn").onclick = async () => {
-      if (!liff.isApiAvailable("shareTargetPicker")) {
-        alert("อุปกรณ์หรือสภาพแวดล้อมนี้ไม่รองรับการแชร์");
-        return;
-      }
+    document.getElementById("shareBtn").onclick =
+      async () => {
 
-      const message = {
-        type: "flex",
-        altText: "แจ้งเตือน 7 วันอันตราย ปีใหม่ 2570",
-        contents: {
-          type: "bubble",
-          body: {
-            type: "box",
-            layout: "vertical",
-            spacing: "md",
-            contents: [
-              {
-                type: "text",
-                text: "🚨 แจ้งเตือน 7 วันอันตราย",
-                weight: "bold",
-                size: "xl",
-                color: "#173F91",
-                wrap: true
-              },
-              {
-                type: "text",
-                text: "เทศกาลปีใหม่ 2570",
-                weight: "bold",
-                size: "md"
-              },
-              {
-                type: "text",
-                text: "รบกวนลงข้อมูลผู้ป่วยอุบัติเหตุและผู้ป่วยนอนโรงพยาบาลในระบบ Web App ให้ครบถ้วนด้วยค่ะ",
-                wrap: true
-              }
-            ]
-          },
-          footer: {
-            type: "box",
-            layout: "vertical",
-            contents: [{
-              type: "button",
-              style: "primary",
-              color: "#254FA5",
-              action: {
-                type: "uri",
-                label: "เข้าสู่ระบบรายงาน",
-                uri: WEB_APP_URL
-              }
-            }]
-          }
+        if (!liff.isApiAvailable("shareTargetPicker")) {
+
+          alert("อุปกรณ์หรือสภาพแวดล้อมนี้ไม่รองรับการแชร์");
+          return;
+
         }
+
+        const message = {
+
+          type: "flex",
+
+          altText: "🚨 แจ้งเตือน 7 วันอันตราย เทศกาลปีใหม่ 2570",
+
+          contents: {
+
+            type: "bubble",
+
+            size: "giga",
+
+            hero: {
+
+              type: "image",
+
+              url: BANNER_URL,
+
+              size: "full",
+
+              aspectRatio: "16:9",
+
+              aspectMode: "cover"
+
+            },
+
+            body: {
+
+              type: "box",
+
+              layout: "vertical",
+
+              spacing: "lg",
+
+              paddingAll: "20px",
+
+              contents: [
+
+                {
+
+                  type: "text",
+
+                  text: "🚨 แจ้งเตือน 7 วันอันตราย",
+
+                  weight: "bold",
+
+                  size: "xl",
+
+                  color: "#173F91",
+
+                  wrap: true,
+
+                  align: "center"
+
+                },
+
+                {
+
+                  type: "text",
+
+                  text: "เทศกาลปีใหม่ 2570",
+
+                  weight: "bold",
+
+                  size: "lg",
+
+                  color: "#303747",
+
+                  align: "center"
+
+                },
+
+                {
+
+                  type: "separator",
+
+                  color: "#E5E7EB"
+
+                },
+
+                {
+
+                  type: "text",
+
+                  text: "รบกวนลงข้อมูลผู้ป่วยนอนโรงพยาบาลในระบบด้วยค่ะ",
+
+                  size: "md",
+
+                  color: "#374151",
+
+                  wrap: true,
+
+                  align: "center"
+
+                }
+
+              ]
+
+            },
+
+            footer: {
+
+              type: "box",
+
+              layout: "vertical",
+
+              paddingAll: "16px",
+
+              contents: [
+
+                {
+
+                  type: "button",
+
+                  style: "primary",
+
+                  color: "#254FA5",
+
+                  height: "md",
+
+                  action: {
+
+                    type: "uri",
+
+                    label: "เข้าสู่ระบบรายงาน",
+
+                    uri: WEB_APP_URL
+
+                  }
+
+                }
+
+              ]
+
+            }
+
+          }
+
+        };
+
+        try {
+
+          const result = await liff.shareTargetPicker([
+            message
+          ]);
+
+          document.getElementById("status").textContent =
+            result
+              ? "แชร์ประกาศสำเร็จ"
+              : "ยกเลิกการแชร์";
+
+        } catch (error) {
+
+          document.getElementById("status").textContent =
+            "แชร์ไม่สำเร็จ: " + error.message;
+
+        }
+
       };
 
-      try {
-        const result = await liff.shareTargetPicker([message]);
-        document.getElementById("status").textContent =
-          result ? "แชร์ประกาศสำเร็จ" : "ยกเลิกการแชร์";
-      } catch (error) {
-        document.getElementById("status").textContent =
-          "แชร์ไม่สำเร็จ: " + error.message;
-      }
-    };
-
     init();
+
   </script>
+
 </body>
 </html>
