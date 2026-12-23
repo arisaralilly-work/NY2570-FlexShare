@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แจ้งเตือน 7 วันอันตราย ปีใหม่ 2570</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f1f5fb;
+      margin: 0;
+      padding: 24px 16px;
+      color: #172554;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 18px #0002;
+    }
+    h2 { color: #173f91; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #shareBtn { background: #06a94d; color: white; }
+    #status { margin-top: 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🚨 แจ้งเตือน 7 วันอันตราย</h2>
+    <p>เทศกาลปีใหม่ 2570</p>
+    <p>แชร์ประกาศไปยังกลุ่ม LINE ที่ต้องการ</p>
+    <button id="shareBtn" disabled>กำลังเชื่อมต่อ LINE...</button>
+    <div id="status">กำลังเตรียมระบบ</div>
+  </div>
+
+  <script>
+    const LIFF_ID = "YOUR_LIFF_ID";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwFcDg5q1WDijmpr_vuUeTFDIkBzf8J4b59LifxCD8T6NBz55CAcewhIuXtMB6U0NyT/exec?pli=1";
+
+    async function init() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        document.getElementById("status").textContent =
+          "เชื่อมต่อ LINE สำเร็จ";
+        document.getElementById("shareBtn").disabled = false;
+        document.getElementById("shareBtn").textContent =
+          "แชร์ประกาศไปยังกลุ่ม LINE";
+      } catch (error) {
+        document.getElementById("status").textContent =
+          "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
+      }
+    }
+
+    document.getElementById("shareBtn").onclick = async () => {
+      if (!liff.isApiAvailable("shareTargetPicker")) {
+        alert("อุปกรณ์หรือสภาพแวดล้อมนี้ไม่รองรับการแชร์");
+        return;
+      }
+
+      const message = {
+        type: "flex",
+        altText: "แจ้งเตือน 7 วันอันตราย ปีใหม่ 2570",
+        contents: {
+          type: "bubble",
+          body: {
+            type: "box",
+            layout: "vertical",
+            spacing: "md",
+            contents: [
+              {
+                type: "text",
+                text: "🚨 แจ้งเตือน 7 วันอันตราย",
+                weight: "bold",
+                size: "xl",
+                color: "#173F91",
+                wrap: true
+              },
+              {
+                type: "text",
+                text: "เทศกาลปีใหม่ 2570",
+                weight: "bold",
+                size: "md"
+              },
+              {
+                type: "text",
+                text: "รบกวนลงข้อมูลผู้ป่วยอุบัติเหตุและผู้ป่วยนอนโรงพยาบาลในระบบ Web App ให้ครบถ้วนด้วยค่ะ",
+                wrap: true
+              }
+            ]
+          },
+          footer: {
+            type: "box",
+            layout: "vertical",
+            contents: [{
+              type: "button",
+              style: "primary",
+              color: "#254FA5",
+              action: {
+                type: "uri",
+                label: "เข้าสู่ระบบรายงาน",
+                uri: WEB_APP_URL
+              }
+            }]
+          }
+        }
+      };
+
+      try {
+        const result = await liff.shareTargetPicker([message]);
+        document.getElementById("status").textContent =
+          result ? "แชร์ประกาศสำเร็จ" : "ยกเลิกการแชร์";
+      } catch (error) {
+        document.getElementById("status").textContent =
+          "แชร์ไม่สำเร็จ: " + error.message;
+      }
+    };
+
+    init();
+  </script>
+</body>
+</html>
