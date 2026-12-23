@@ -131,29 +131,32 @@
     const BANNER_URL =
       "https://arisaralilly-work.github.io/NY2570-FlexShare/ny2570-banner.png";
 
-    async function init() {
+    
+async function init() {
+  try {
+    await liff.init({
+      liffId: LIFF_ID
+    });
 
-      try {
-
-        await liff.init({
-          liffId: LIFF_ID
-        });
-
-        document.getElementById("status").textContent =
-          "เชื่อมต่อ LINE สำเร็จ";
-
-        document.getElementById("shareBtn").disabled = false;
-
-        document.getElementById("shareBtn").textContent =
-          "แชร์ประกาศไปยังกลุ่ม LINE";
-
-      } catch (error) {
-
-        document.getElementById("status").textContent =
-          "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
-
-      }
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
     }
+
+    const profile = await liff.getProfile();
+
+    document.getElementById("status").textContent =
+      "เชื่อมต่อสำเร็จ | User ID: " + profile.userId;
+
+    document.getElementById("shareBtn").disabled = false;
+    document.getElementById("shareBtn").textContent =
+      "แชร์ประกาศไปยังกลุ่ม LINE";
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "ยังเชื่อมต่อ LINE ไม่สำเร็จ: " + error.message;
+  }
+}
 
     document.getElementById("shareBtn").onclick =
       async () => {
